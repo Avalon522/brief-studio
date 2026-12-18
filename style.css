@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#202730;font:14px system-ui,"Microsoft YaHei",sans-serif}
+header,nav,strong,#themes,.pair,#rail{display:flex;align-items:center;gap:12px}
+header{padding:15px 4%;background:white;border-bottom:1px solid #ddd}strong{font-size:21px;letter-spacing:-1px}i{background:#fc603a;display:block;width:20px;height:24px;border-radius:3px 11px 11px 3px;box-shadow:-5px 3px #202730}
+#state{margin-left:auto;color:#687075;font-size:12px}
+button,input,textarea,select{font:inherit;border-radius:8px;border:1px solid #dadbd6;padding:9px 12px;background:white;color:inherit}
+button{cursor:pointer;font-weight:550;font-size:13px}button:hover,button.active{border-color:#fd5a33;color:#d43b13}button:disabled{opacity:.45;cursor:default}
+#export,#generate{background:#202730;color:white;border:0;padding:12px 18px}#generate{background:#ed5028;width:100%;margin-top:20px;font-size:15px}#generate:hover,#export:hover{opacity:.85}
+main{display:grid;grid-template-columns: minmax(272px,30%) 1fr;gap:4%;max-width:1320px;margin:auto;padding:30px 4%}
+aside{background:white;padding:24px;border-radius:16px;align-self:start}section,.pair>*{min-width:0}small{font:bold 12px monospace;letter-spacing:1px;color:#727873}h2{margin:10px 0 22px}
+label{display:block;color:#525854;font-size:13px;margin-top:14px;flex:1}input,textarea,select{display:block;width:100%;margin-top:7px;color:#202730;font-size:14px;line-height:1.65;resize:vertical}input:focus,textarea:focus{outline:2px solid #ff946e}
+aside .pair label:last-child{flex:0 0 75px}p{color:#727873;font-size:12px;line-height:1.7}
+nav{justify-content:space-between;flex-wrap:wrap}nav button{padding:6px 9px;margin-left:4px}#themes{gap:3px}#themes button:before{content:"";display:inline-block;width:10px;height:10px;background:var(--color);border-radius:50%;margin-right:6px}
+#slide{margin:16px 0;aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 6px 16px #1111;border-radius:8px}
+#slide div{position:absolute;display:flex;align-items:center;line-height:1.24;overflow-wrap:anywhere;white-space:pre-wrap}
+#rail{overflow-x:auto;padding:2px 0 18px;gap:7px}#rail button{flex:none;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){main{display:block;padding:14px}aside{margin-bottom:20px;padding:16px}#source{height:104px}header{gap:6px}strong{font-size:16px}#export{padding:9px}#state{max-width:90px}#themes button{font-size:11px;padding:6px}section .pair{display:block}}

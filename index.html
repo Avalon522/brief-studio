@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brief Studio</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i></i> Brief Studio</strong><span id="state" role="status">示例文稿</span><button id="export">导出 PPTX ↓</button></header>
+<main><aside><small>01　/　BRIEF</small><h2>这次要讲什么？</h2>
+<label>主题或原始笔记<textarea id="source" rows="8" maxlength="6000" placeholder="粘贴会议记录，或写下你希望听众做出的决定…"></textarea></label>
+<div class="pair"><label>听众<input id="audience" maxlength="50" value="项目团队"></label><label>页数<select id="count"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></label></div>
+<button id="generate">✦　用 Anna 生成</button><p id="hint" role="status">生成将替换当前文稿，可撤回。每次调用一次 AI。</p><button id="undo" hidden>恢复上一版</button></aside>
+<section><nav><small>02　/　STUDIO</small><div id="themes"></div></nav>
+<div id="slide"></div><div id="rail"></div>
+<nav><b id="page"></b><div><button id="prev">前移</button><button id="next">后移</button><button id="add">＋ 新页</button><button id="del">删除</button></div></nav>
+<label>标题<input id="title" maxlength="32"></label>
+<div class="pair"><label id="bodyLabel"><span></span><textarea id="body" rows="4"></textarea></label><label>演讲备注<textarea id="notes" rows="4" maxlength="800"></textarea></label></div></section></main>
+<script src="pptxgen.bundle.js"></script><script src="./app.js"></script></html>
+
