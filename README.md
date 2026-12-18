@@ -1,5 +1,7 @@
 # Brief Studio
 
+[打开网页版](https://avalon522.github.io/brief-studio/) · 支持本地分页、编辑与导出。Anna AI 生成需在 Anna 宿主内使用。
+
 Anna App · brief-studio · schema 4
 
 将项目笔记整理成 3–8 页中文汇报。生成后可改标题、要点、备注和配色，增删移动内容页，导出 16:9 PowerPoint。封面固定在第一页。文稿只保留在当前窗口，关闭前请导出。生成与删除共用一步撤回。
@@ -30,3 +32,4 @@ push 会写入远端工作草稿。首次使用需确认 slug 可用。真实调
 ## 实现
 
 app.json 为商店元数据，manifest.json 声明静态单页应用。bundle 为免构建源码和运行文件。app.js 使用宿主 SDK 的 llm.complete，每次生成发出一个请求，发送笔记、听众及页数，无自动重试。模型输出经结构与长度校验后整稿替换。预览与导出共享 paint 布局，PptxGenJS 4.0.1 在浏览器创建文本、图形和备注。字体与换行可能随本机 PowerPoint 环境变化。LICENSE 为 PptxGenJS 的 MIT 授权。
+

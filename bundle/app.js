@@ -138,3 +138,31 @@ if(window.parent!==window){
  import('/static/anna-apps/_sdk/latest/index.js').then(m=>m.AnnaAppRuntime.connect()).then(a=>{host=a;$('state').textContent='Anna 已连接'}).catch(()=>{$('state').textContent='离线编辑'})
 }else $('state').textContent='离线示例'
 
+if (window.parent === window) {
+  $('state').textContent = '网页版 · 本地编辑'
+  $('generate').textContent = '按段落分页'
+  $('audience').closest('label').hidden = true
+  $('hint').textContent = '首行写标题，后续每行一个要点，每页最多三条。页数上限含封面，可按需调整。AI 生成功能需在 Anna 中使用。'
+  $('generate').onclick = () => {
+    const [title, ...lines] = $('source').value.trim().split(/\n+|(?<=[。！？])/u).map(x => x.trim()).filter(Boolean)
+    const points = lines.flatMap(x => x.match(/.{1,52}/g) || [])
+    const n = +$('count').value - 1
+    if (!title || title.length > 32 || !points.length || points.length > 3*n) {
+      $('hint').textContent = '请用不超过 32 字的标题开头，另起一行输入正文。当前最多容纳 '+(3*n)+' 条要点，每 52 字计一条。AI 生成需在 Anna 内使用。'
+      return
+    }
+    backup = {deck,index}
+    deck = [{title,points:[''],notes:''}]
+    const pages = Math.min(n,points.length)
+    for (let i=0;i<pages;i++) {
+      const group = points.splice(0,Math.ceil(points.length/(pages-i)))
+      deck.push({title:'要点 '+num(i+1),points:group,notes:''})
+    }
+    index=0
+    render()
+    changed()
+    $('hint').textContent = '已按正文长度分为 '+deck.length+' 页（含封面），可逐页修改标题。仅本地排版，AI 生成需在 Anna 内使用。'
+  }
+  $('source').value = '让新用户完成首次协作\n'+$('source').value
+}
+
